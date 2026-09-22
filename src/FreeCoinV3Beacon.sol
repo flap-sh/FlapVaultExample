@@ -240,7 +240,7 @@ contract FreeCoinVaultV3Upgradeable is Initializable, VaultBaseV3, ReentrancyGua
 
         schema.methods[1].name = "getNextReward";
         schema.methods[1].description =
-            unicode"Returns the reward the next claimer would receive. / 返回下一位领取者将获得的奖励。";
+        unicode"Returns the reward the next claimer would receive. / 返回下一位领取者将获得的奖励。";
         schema.methods[1].inputs = new FieldDescriptor[](0);
         schema.methods[1].outputs = new FieldDescriptor[](1);
         schema.methods[1].outputs[0] = FieldDescriptor("reward", "uint256", "Next reward amount", 18);
@@ -248,7 +248,7 @@ contract FreeCoinVaultV3Upgradeable is Initializable, VaultBaseV3, ReentrancyGua
 
         schema.methods[2].name = "getNextClaimTime";
         schema.methods[2].description =
-            unicode"Returns the timestamp when the next claim can be made. / 返回下次可领取的时间戳。";
+        unicode"Returns the timestamp when the next claim can be made. / 返回下次可领取的时间戳。";
         schema.methods[2].inputs = new FieldDescriptor[](0);
         schema.methods[2].outputs = new FieldDescriptor[](1);
         schema.methods[2].outputs[0] = FieldDescriptor("timestamp", "time", "Next claim timestamp (unix)", 0);
