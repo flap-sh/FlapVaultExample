@@ -62,7 +62,11 @@ abstract contract VaultBase {
     error UnsupportedChain(uint256 chainId);
 
     /// @notice Get the Portal address for the current chain
-    /// @dev Currently supports BNB Chain (chain ID 56) and BNB Testnet (chain ID 97)
+    /// @dev Currently supports:
+    ///        - BNB Chain      (chain ID 56)
+    ///        - BNB Testnet    (chain ID 97)
+    ///        - Robinhood Chain(chain ID 4663 / 46630)
+    ///      All other chains use the same addresses (Base, X Layer, ...).
     /// @return portal The Portal contract address
     function _getPortal() internal view returns (address portal) {
         uint256 chainId = block.chainid;
@@ -75,12 +79,18 @@ abstract contract VaultBase {
         } else if (chainId == 4663 || chainId == 46630) {
             // Robinhood Chain Portal
             return 0x26605f322f7fF986f381bB9A6e3f5DAb0bEaEb09;
+        } else {
+            // Base / X Layer / any other chain
+            return 0x0000BC1c4fD15Dd79029AF8F5d77D68ae4490000;
         }
-        revert UnsupportedChain(chainId);
     }
 
     /// @notice Get the Guardian address for the current chain
-    /// @dev Currently supports BNB Chain (chain ID 56) and BNB Testnet (chain ID 97)
+    /// @dev Currently supports:
+    ///        - BNB Chain      (chain ID 56)
+    ///        - BNB Testnet    (chain ID 97)
+    ///        - Robinhood Chain(chain ID 4663 / 46630)
+    ///      All other chains use the same addresses (Base, X Layer, ...).
     /// @return guardian The Guardian contract address
     function _getGuardian() internal view returns (address guardian) {
         uint256 chainId = block.chainid;
@@ -93,8 +103,10 @@ abstract contract VaultBase {
         } else if (chainId == 4663 || chainId == 46630) {
             // Robinhood Chain Guardian address
             return 0x0000b48720d3B4ED6BC5031768B07F2b59270000;
+        } else {
+            // Base / X Layer / any other chain
+            return 0x00004d58290854c5E9880F4b5B1993c6Ad8b0000;
         }
-        revert UnsupportedChain(chainId);
     }
 
     /// @notice Returns a description of the vault

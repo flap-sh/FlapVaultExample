@@ -361,10 +361,11 @@ abstract contract VaultFactoryBaseV2 is IVaultFactory, IVaultFactoryValidationV2
     ///      this contract is deployed on.
     ///
     ///      Currently supports:
-    ///        - BNB Chain   (chain ID 56)  → 0x90497450f2a706f1951b5bdda52B4E5d16f34C06
-    ///        - BNB Testnet (chain ID 97)  → 0x027e3704fC5C16522e9393d04C60A3ac5c0d775f
-    ///
-    ///      Reverts with `UnsupportedChain` if called on an unknown chain.
+    ///        - BNB Chain      (chain ID 56)         → 0x90497450f2a706f1951b5bdda52B4E5d16f34C06
+    ///        - BNB Testnet    (chain ID 97)         → 0x027e3704fC5C16522e9393d04C60A3ac5c0d775f
+    ///        - Robinhood Chain(chain ID 4663/46630) → 0xe9F7AB7DE8FB8756acbB6a1cd13316a43308197B
+    ///      All other chains use the same addresses (Base, X Layer, ...)
+    ///      → 0x00003877386745d059d92fa39159595BdaBF0000
     ///
     /// @return vaultPortal The VaultPortal contract address for the current chain.
     function _getVaultPortal() internal view returns (address vaultPortal) {
@@ -378,8 +379,10 @@ abstract contract VaultFactoryBaseV2 is IVaultFactory, IVaultFactoryValidationV2
         } else if (chainId == 4663 || chainId == 46630) {
             // Robinhood Chain — VaultPortal address
             return 0xe9F7AB7DE8FB8756acbB6a1cd13316a43308197B;
+        } else {
+            // Base / X Layer / any other chain
+            return 0x00003877386745d059d92fa39159595BdaBF0000;
         }
-        revert UnsupportedChain(chainId);
     }
 
     /// @notice Get the Guardian address for the current chain.
@@ -389,10 +392,11 @@ abstract contract VaultFactoryBaseV2 is IVaultFactory, IVaultFactoryValidationV2
     ///      as a backup mechanism.
     ///
     ///      Currently supports:
-    ///        - BNB Chain   (chain ID 56)  → 0x9e27098dcD8844bcc6287a557E0b4D09C86B8a4b
-    ///        - BNB Testnet (chain ID 97)  → 0x76Fa8C526f8Bc27ba6958B76DeEf92a0dbE46950
-    ///
-    ///      Reverts with `UnsupportedChain` if called on an unknown chain.
+    ///        - BNB Chain      (chain ID 56)         → 0x9e27098dcD8844bcc6287a557E0b4D09C86B8a4b
+    ///        - BNB Testnet    (chain ID 97)         → 0x76Fa8C526f8Bc27ba6958B76DeEf92a0dbE46950
+    ///        - Robinhood Chain(chain ID 4663/46630) → 0x0000b48720d3B4ED6BC5031768B07F2b59270000
+    ///      All other chains use the same addresses (Base, X Layer, ...)
+    ///      → 0x00004d58290854c5E9880F4b5B1993c6Ad8b0000
     ///
     /// @return guardian The Guardian contract address for the current chain.
     function _getGuardian() internal view returns (address guardian) {
@@ -406,7 +410,9 @@ abstract contract VaultFactoryBaseV2 is IVaultFactory, IVaultFactoryValidationV2
         } else if (chainId == 4663 || chainId == 46630) {
             // Robinhood Chain Guardian address
             return 0x0000b48720d3B4ED6BC5031768B07F2b59270000;
+        } else {
+            // Base / X Layer / any other chain
+            return 0x00004d58290854c5E9880F4b5B1993c6Ad8b0000;
         }
-        revert UnsupportedChain(chainId);
     }
 }
